@@ -1,14 +1,14 @@
 {
   "app": "wasla",
   "format": 1,
-  "trialDays": 120,
+  "trialDays": 30,
   "lockAll": false,
   "message": "",
   "contactWhatsApp": "01012345678",
   "devices": {
     "WSL-RJF7-V4BB-QZG6": {
-      "until": "2026-12-31",
-      "trialUntil": "2026-12-31"
+      "until": "2026-5-31",
+      "trialUntil": "2026-5-31"
     }
   }
 }
