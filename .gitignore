@@ -6,3 +6,5 @@ desktop/.tmp/
 desktop/app/
 # Made from icon.png on every build
 desktop/build/icon.ico
+# Test profile + simulated GitHub of try-app.cmd
+desktop/sandbox/
