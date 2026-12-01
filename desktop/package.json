@@ -1,0 +1,26 @@
+{
+  "name": "wasla",
+  "productName": "Wasla",
+  "version": "1.2.0",
+  "description": "وصلة — الفواتير وقائمة الأسعار لمحلات الأدوات الصحية ومواد البناء",
+  "author": "Wasla",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "sync": "node scripts/sync-app.js",
+    "start": "npm run sync && electron .",
+    "dist": "npm run sync && electron-builder --win dir --ia32 && node scripts/make-installer.js"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.wasla.app",
+    "productName": "Wasla",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "app/**/*"],
+    "electronLanguages": ["ar", "en-US"],
+    "win": { "target": "dir", "icon": "build/icon.png" }
+  }
+}

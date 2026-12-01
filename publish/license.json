@@ -1,0 +1,9 @@
+{
+  "app": "wasla",
+  "format": 1,
+  "trialDays": 120,
+  "lockAll": false,
+  "message": "",
+  "contactWhatsApp": "",
+  "devices": {}
+}

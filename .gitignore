@@ -1,0 +1,8 @@
+# Build tools and build output — recreated by `npm install` and `npm run dist` in desktop/
+desktop/node_modules/
+desktop/dist/
+desktop/.tmp/
+# Copy of invoice.html + images/ + vendor/ made by desktop/scripts/sync-app.js on every build
+desktop/app/
+# Made from icon.png on every build
+desktop/build/icon.ico
