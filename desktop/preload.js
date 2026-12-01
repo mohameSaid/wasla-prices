@@ -6,4 +6,5 @@ try { info = ipcRenderer.sendSync('wasla:info') || {}; } catch (e) { /* the page
 contextBridge.exposeInMainWorld('waslaDesktop', Object.freeze({
   deviceId: String(info.deviceId || ''),
   firstRun: String(info.firstRun || ''),
+  feedBase: String(info.feedBase || ''),
 }));

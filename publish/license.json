@@ -4,11 +4,11 @@
   "trialDays": 30,
   "lockAll": false,
   "message": "",
-  "contactWhatsApp": "01012345678",
+  "contactWhatsApp": "01091004023",
   "devices": {
     "WSL-RJF7-V4BB-QZG6": {
-      "until": "2026-5-31",
-      "trialUntil": "2026-5-31"
+      "until": "2027-05-31",
+      "trialUntil": "2027-05-31"
     }
   }
 }

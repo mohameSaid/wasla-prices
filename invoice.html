@@ -4120,7 +4120,8 @@ const CONTACT_WHATSAPP_DEFAULT = ''; // publisher's WhatsApp for activation (lic
 const TRIAL_DAYS_DEFAULT = 120;      // 4 months (license.json "trialDays" wins)
 const ONLINE_CHECK_DAYS = 15;        // each PC must reach GitHub at least this often
 function feedBase() {
-  const b = (localStorage.getItem('wasla_feed_base') || FEED_BASE_DEFAULT || '').trim();
+  const desk = window.waslaDesktop || {};
+  const b = (localStorage.getItem('wasla_feed_base') || desk.feedBase || FEED_BASE_DEFAULT || '').trim();
   return b ? b.replace(/\/?$/, '/') : '';
 }
 async function fetchJson(url, ms = 8000) {
@@ -4189,10 +4190,16 @@ const firstRunDate = () => localStorage.getItem('wasla_first_run') || todayISO()
 function getLic() { try { return JSON.parse(localStorage.getItem('wasla_lic') || '{}') || {}; } catch (e) { return {}; } }
 function saveLic(l) { localStorage.setItem('wasla_lic', JSON.stringify(l)); }
 function effectiveToday(l) { const t = todayISO(); return l.lastSeen && l.lastSeen > t ? l.lastSeen : t; } // clock turned back → no extra days
+// "2026-5-31" → "2026-05-31"; anything else → '' (dates are compared as text, so they must be exact)
+function normDay(s) {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
+  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : '';
+}
 function licenseState() {
   const lic = getLic(), today = effectiveToday(lic), remote = lic.remote || {};
   const trialDays = +remote.trialDays > 0 ? +remote.trialDays : TRIAL_DAYS_DEFAULT;
-  const entry = (remote.devices || {})[deviceHash] || {};
+  const raw = (remote.devices || {})[deviceHash] || {};
+  const entry = { blocked: raw.blocked === true, until: normDay(raw.until), trialUntil: normDay(raw.trialUntil) };
   if (remote.lockAll) return { status: 'locked', reason: 'lockAll' };
   if (entry.blocked) return { status: 'locked', reason: 'blocked' };
   if (feedBase()) {

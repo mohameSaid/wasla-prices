@@ -39,7 +39,8 @@ function licenseInfo() {
   const seed = machineGuid() || readOrCreate(path.join(LICENSE_DIR, 'device-seed'), () => crypto.randomBytes(16).toString('hex'));
   const s = [...crypto.createHash('sha256').update('wasla-device:' + seed).digest().subarray(0, 12)].map(b => A[b % 32]).join('');
   const firstRun = readOrCreate(path.join(LICENSE_DIR, 'first-run'), () => new Date().toISOString().slice(0, 10));
-  return { deviceId: `WSL-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}`, firstRun };
+  // INVOICE_TEST_FEED_BASE: try-app.cmd only — points the app at the local GitHub stand-in
+  return { deviceId: `WSL-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}`, firstRun, feedBase: process.env.INVOICE_TEST_FEED_BASE || '' };
 }
 let info = null;
 ipcMain.on('wasla:info', e => { if (!info) info = licenseInfo(); e.returnValue = info; });
