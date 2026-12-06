@@ -1,12 +1,13 @@
 {
   "app": "wasla",
   "format": 1,
-  "trialDays": 30,
+  "trialDays": 120,
   "lockAll": false,
   "message": "",
   "contactWhatsApp": "01091004023",
   "devices": {
     "5f565aff5dfb06528022": {
+      "trialUntil": "2027-12-06",
       "until": "2027-12-06"
     }
   }
