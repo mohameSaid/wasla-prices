@@ -1,4 +1,7 @@
-// Item pictures for invoice.html — from "Kessel Catalogue Final 26.3.2023.pdf" (page numbers in comments)
+// Item pictures for invoice.html (source of each picture in the comment at the end of its line):
+//   KS — "Kessel Catalogue Final 26.3.2023.pdf" (page numbers: p6, p22 …)
+//   BR — EGIC Smart Home PP-R catalogue, export edition (ISH 2025): same factory, shape and colour as the local line
+//   SM, accessories, glue, pump — EGIC's own websites (export.egic.com.eg, egic.com.eg; several pages list the item codes)
 // file: picture in this folder · label: shape name shown in "عرض بالصور"
 // codes: items printed in the catalogue · similar: items not in the catalogue, shown with this picture marked «صورة تقريبية»
 // To add a picture: put the file in this folder and add a line here.
@@ -63,4 +66,157 @@ window.ITEM_IMAGES = [
   { file:'375020045.jpg', label:'علاية بغطاء مفتوح مربعة 150مم CRESCENT', codes:['375020045'], similar:['375020069'] }, // p22
   { file:'375020023.jpg', label:'علاية بغطاء مربعة بلاطة 150مم TILEABLE', codes:['375020023'], similar:['375020018','375020204'] }, // p22
   { file:'375020022.jpg', label:'علاية بغطاء مفتوح مربعة 150مم SLOTTED', codes:['375020022'], similar:['375020206'] }, // p22
+  // ── EGIC catalogue + EGIC websites (added 2026-12)
+  { file:'331010001.jpg', label:'مواسير PPR PN10', codes:['331010001','331010002','331010003','331010004','331010005','331010007','331010010'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص8
+  { file:'331021101.jpg', label:'مواسير PPR PN16', codes:['331021101','331021102','331021103','331021104','331021105','331021106','331021107','331021108','331021109','331021111'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص8
+  { file:'331020001.jpg', label:'مواسير PPR PN20', codes:['331020001','331020002','331020003','331020004','331020005','331020006','331020007','331020008','331020009','331020011'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص8
+  { file:'331040211.jpg', label:'مواسير PPR CT', codes:['331040211'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص8
+  { file:'331050001.jpg', label:'مواسير فايبر أسود UV', codes:['331050001','331050002','331050003','331050004','331050005','331050006','331050007','331050008','331050009','331050024','331050025','331050026','331050027','331050028','331050029','331050030','331050031','331050032'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص17
+  { file:'331080002.jpg', label:'مواسير ألومنيوم أسود UV', codes:['331080002','331080003','331080101','331080102','331080103','331080105','331080106'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص17
+  { file:'351010001.jpg', label:'كوع لحام 45°', codes:['351010001','351010002','351010003','351010004','351010005','351010006','351010007','351010008','351010009','351010011'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص9
+  { file:'351010061.jpg', label:'كوع لحام ذكر 45°', codes:['351010061','351010062'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص9
+  { file:'351020001.jpg', label:'كوع لحام 90°', codes:['351020001','351020002','351020003','351020004','351020005','351020006','351020007','351020008','351020009','351020011'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص9
+  { file:'351020061.jpg', label:'كوع لحام ذكر 90°', codes:['351020061','351020062'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص9
+  { file:'351120002.jpg', label:'كوع لحام طويل 90°', codes:['351120002','351120003'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص9
+  { file:'351030001.jpg', label:'كرنك لحام', codes:['351030001','351030002','351030003'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص10
+  { file:'351030004.jpg', label:'كرنك قصير', codes:['351030004','351030011','351030013'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص10
+  { file:'351040001.jpg', label:'مسلوب لحام', codes:['351040001','351040002','351040003','351040004','351040005','351040006','351040007','351040008','351040009','351040010','351040011','351040012','351040013','351040014','351040015','351040016','351040017','351040018','351040019','351040020','351040021','351040022'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص11
+  { file:'351050001.jpg', label:'تى لحام', codes:['351050001','351050002','351050003','351050004','351050005','351050006','351050007','351050008','351050009','351050011'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص10
+  { file:'351050022.jpg', label:'تى مزدوج لحام', codes:['351050022'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص9
+  { file:'351050062.jpg', label:'صليبة لحام', codes:['351050062','351050063'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص11
+  { file:'351060001.jpg', label:'تى لحام مسلوب', codes:['351060001','351060002','351060003','351060004','351060005','351060006','351060007','351060008','351060009','351060010','351060011','351060012','351060013','351060014','351060015','351060016','351060017','351060018','351060019','351060020','351060021','351060022','351060023','351060024','351060025','351060026','351060027','351060028'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص10
+  { file:'351070001.jpg', label:'جلبة لحام', codes:['351070001','351070002','351070003','351070004','351070005','351070006','351070007','351070008','351070009'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص10
+  { file:'351070021.jpg', label:'جلبة بصامولة متحركة', codes:['351070021','351070062','351070063'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص14
+  { file:'351080001.jpg', label:'طبة لحام', codes:['351080001','351080002','351080003','351080004','351080005','351080006','351080007','351080008','351080009','351080011'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص11
+  { file:'351080012.jpg', label:'طبة اختبار', codes:['351080012'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص10
+  { file:'351090001.jpg', label:'فلانشة لحام', codes:['351090001','351090002','351090003','351090004'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص11
+  { file:'351099945.jpg', label:'قفيز PPR', codes:['351099945','351099946','351099947'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص11
+  { file:'355010002.jpg', label:'كوع لحام 45° أسود UV', codes:['355010002','355010003'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص18
+  { file:'355020002.jpg', label:'كوع لحام 90° أسود UV', codes:['355020002','355020003','355020004','355020005','355020006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص18
+  { file:'355120002.jpg', label:'كوع لحام طويل أسود UV', codes:['355120002','355120003'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص18
+  { file:'355040002.jpg', label:'مسلوب لحام أسود UV', codes:['355040002','355040003','355040009','355040010','355040015'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص20
+  { file:'355050002.jpg', label:'تى لحام أسود UV', codes:['355050002','355050003','355050004','355050005','355050006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص19
+  { file:'355050022.jpg', label:'تى مزدوج أسود UV', codes:['355050022'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص18
+  { file:'355050062.jpg', label:'صليبة لحام أسود UV', codes:['355050062','355050063'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص20
+  { file:'355060002.jpg', label:'تى لحام مسلوب أسود UV', codes:['355060002','355060003','355060006','355060008','355060009','355060013','355060015'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص19
+  { file:'355070002.jpg', label:'جلبة لحام أسود UV', codes:['355070002','355070003','355070004','355070005','355070006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص19
+  { file:'355080002.jpg', label:'طبة لحام أسود UV', codes:['355080002','355080003','355080004','355080005','355080006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص20
+  { file:'358091001.jpg', label:'بطارية لحام بدون سوكت', codes:['358091001','358091003'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص12
+  { file:'358091002.jpg', label:'بطارية لحام بسوكت', codes:['358091002','358091004'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص13
+  { file:'358091008.jpg', label:'بطارية متغيرة بسن', codes:['358091008','358091009'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص12
+  { file:'358091011.jpg', label:'بطارية بدون سوكت أسود UV', codes:['358091011','358091013'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص21
+  { file:'358091012.jpg', label:'بطارية بسوكت أسود UV', codes:['358091012','358091014'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص21
+  { file:'358091102.jpg', label:'بطارية قصيرة بسوكت', codes:['358091102','358091103','358091104','358091105','358091107'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص13
+  { file:'358091112.jpg', label:'بطارية قصيرة أسود UV', codes:['358091112','358091114','358091115','358091117'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص22
+  { file:'361010001.jpg', label:'كوع بسن خارجى', codes:['361010001','361010003','361010004','361010006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص12
+  { file:'361020001.jpg', label:'كوع بسن داخلى (حائط)', codes:['361020001','361020002','361020003','361020004','361020005'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص12
+  { file:'361020006.jpg', label:'كوع مزدوج بسن داخلى', codes:['361020006','361020007'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص12
+  { file:'361030001.jpg', label:'تى بسن داخلى', codes:['361030001','361030003','361030004','361030005','361030006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص13
+  { file:'361030011.jpg', label:'تى بسن خارجى', codes:['361030011','361030012','361030013','361030014'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص13
+  { file:'361040001.jpg', label:'تى محبس', codes:['361040001','361040002','361040003'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص15
+  { file:'361040011.jpg', label:'واى فلتر', codes:['361040011','361040012','361040013'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص14
+  { file:'361050001.jpg', label:'وصلة بسن خارجى', codes:['361050001','361050003','361050004','361050005','361050006','361050007','361050009','361050010','361050011','361050012','361050013'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص13
+  { file:'361060001.jpg', label:'وصلة بسن داخلى', codes:['361060001','361060003','361060004','361060005','361060006','361060008','361060010','361060011','361060012','361060013','361060014'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص13
+  { file:'365030005.jpg', label:'تى بسن داخلى أسود UV', codes:['365030005','365030006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص22
+  { file:'365050005.jpg', label:'وصلة بسن خارجى أسود UV', codes:['365050005','365050006','365050007','365050009','365050010'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص22
+  { file:'365060005.jpg', label:'وصلة بسن داخلى أسود UV', codes:['365060005','365060006','365060008','365060010','365060011'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص22
+  { file:'371010001.jpg', label:'جلبة تطويل نحاس', codes:['371010001'], similar:['371010002'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص25
+  { file:'371020006.jpg', label:'محبس طارة خضراء', codes:['371020006'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص25
+  { file:'371040025.jpg', label:'محبس دفن', codes:['371040025','371040026','371040027','371040040','371040041','371040042'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص25 (إيچيك تستخدم نفس الصورة للمحبس Elite)
+  { file:'371060001.jpg', label:'محبس بلية PPR', codes:['371060001','371060002','371060003','371060004','371060005','371060006','371060007','371060008','371060009'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص25
+  { file:'371060031.jpg', label:'مانع ارتداد بلاكور', codes:['371060031','371060034','371060041'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص14
+  { file:'371060032.jpg', label:'مانع ارتداد أنثى', codes:['371060032','371060035','371060037'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص15
+  { file:'371060033.jpg', label:'مانع ارتداد ذكر', codes:['371060033','371060036','371060038'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص14
+  { file:'371060051.jpg', label:'محبس واى بطارة خضراء', codes:['371060051','371060052','371060053'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص25
+  { file:'371060137.jpg', label:'مانع ارتداد أسود', codes:['371060137'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص23
+  { file:'371061113.jpg', label:'محبس بلية أسود', codes:['371061113','371061114','371061115','371061116'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص26
+  { file:'371073001.jpg', label:'لاكور تجميع بسن داخلى', codes:['371073001','371073002','371073003','371073004','371073005'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص14
+  { file:'371073011.jpg', label:'لاكور تجميع بسن خارجى', codes:['371073011','371073012','371073013','371073015'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص14
+  { file:'371073023.jpg', label:'لاكور تجميع داخلى أسود', codes:['371073023','371073025'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص22
+  { file:'371073033.jpg', label:'لاكور تجميع خارجى أسود', codes:['371073033','371073035'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص22
+  { file:'371080001.jpg', label:'لاكور لحام', codes:['371080001','371080002','371080003'] }, // كتالوج إيچيك Smart Home PP-R (نسخة التصدير) ص11
+  { file:'333010001.jpg', label:'مواسير صرف سمارت هوم', codes:['333010001','333010002','333020001','333020002','333020011','333030002','333030003','333030004','333030005','333040002','333040003','333040004','333050001','333050002','333060001','333060002','333060007','333060008','333060009','333060020'] }, // export.egic.com.eg — Smart Home Pipes
+  { file:'333140001.jpg', label:'مواسير ML سمارت هوم', codes:['333140001','333140014','333140015','333140017','333140018','333140021'] }, // export.egic.com.eg — Smart Home Multi-Layer Pipes
+  { file:'353010000.jpg', label:'كوع صرف 45°', codes:['353010000','353010001','353010002','353010003','353010004','353010005','353010007','353010008','353010009','353010010'] }, // export.egic.com.eg — Smart Home Elbow 45°
+  { file:'353020000.jpg', label:'كوع صرف 87.5°', codes:['353020000','353020001','353020002','353020003','353020004','353020005','353020007','353020010'] }, // export.egic.com.eg — Smart Home Elbow 87.5°
+  { file:'353020008.jpg', label:'كوع صرف قصير', codes:['353020008','353020009','353020013','353020014','353020015','353020016','353020018'] }, // export.egic.com.eg — Smart Home Short Elbow 87.5°
+  { file:'353030001.jpg', label:'كوع بباب كشف', codes:['353030001','353030002','353030003','353030004'] }, // export.egic.com.eg — Smart Home Elbow 87.5° with Access Door
+  { file:'353030007.jpg', label:'كوع قصير بباب كشف', codes:['353030007','353030008'] }, // export.egic.com.eg — Smart Home Short Elbow 87.5° with Access Door
+  { file:'353040002.jpg', label:'كوع بسن داخلى', codes:['353040002','353040005'] }, // export.egic.com.eg — Smart Home Elbow with Inner Thread 87.5°
+  { file:'353050001.jpg', label:'مشترك 45°', codes:['353050001','353050002','353050003','353050004','353050005','353050007','353050008','353050009','353050010','353050012'] }, // export.egic.com.eg — Smart Home Tee 45°
+  { file:'353060000.jpg', label:'مشترك 87.5°', codes:['353060000','353060001','353060003','353060004','353060005','353060006','353060007','353060008','353060009','353060010'] }, // export.egic.com.eg — Smart Home Tee 87.5°
+  { file:'353070001.jpg', label:'مشترك مسلوب 45°', codes:['353070001','353070002','353070005'] }, // export.egic.com.eg — Smart Home Tee 45° / Reducer
+  { file:'353080001.jpg', label:'مشترك مسلوب 87.5°', codes:['353080001','353080002','353080003','353080004'] }, // export.egic.com.eg — Smart Home Tee 87.5° / Reducer
+  { file:'353080011.jpg', label:'مشترك قصير 87.5°', codes:['353080011'] }, // export.egic.com.eg — Smart Home Short Tee 87.5°
+  { file:'353080012.jpg', label:'مشترك قصير مسلوب', codes:['353080012','353080013','353080014','353080015','353080017'] }, // export.egic.com.eg — Smart Home Short Tee 87.5° / Reducer
+  { file:'353090001.jpg', label:'مشترك بباب كشف', codes:['353090001','353090002','353090003','353090004','353092001','353092002','353092003','353092004'] }, // export.egic.com.eg — Smart Home Tee 87.5° (/ reducer) with Access Door
+  { file:'353092101.jpg', label:'مشترك قصير بباب كشف', codes:['353092101','353092102','353092103','353092104','353092106','353092107'] }, // export.egic.com.eg — Smart Home Short tee 87.5° with access door
+  { file:'353091001.jpg', label:'مشترك صليبة', codes:['353091001','353091003'] }, // export.egic.com.eg — Smart Home Cross 87.5°
+  { file:'353091002.jpg', label:'مشترك صليبة قصير', codes:['353091002','353091013','353091015','353091016','353091030'] }, // export.egic.com.eg — Smart Home Short Cross 87.5°
+  { file:'353091014.jpg', label:'مشترك صليبة قصير مسلوب', codes:['353091014','353091031','353091032','353091033','353091034','353091036'] }, // export.egic.com.eg — Smart Home Short Cross 87.5° / Reducer
+  { file:'353091010.jpg', label:'مشترك صليبة مسلوب', codes:['353091010','353091011'] }, // export.egic.com.eg — Smart Home Cross 87.5° / Reducer
+  { file:'353094001.jpg', label:'مشترك صليبة 45°', codes:['353094001'] }, // export.egic.com.eg — Smart Home Cross 45°
+  { file:'353091004.jpg', label:'مشترك صليبة جانبى', codes:['353091004'] }, // export.egic.com.eg — Smart Home Side Cross
+  { file:'353093000.jpg', label:'جلبة صرف', codes:['353093000','353093001','353093002','353093003','353093004','353093005','353093007','353093008','353093009','353093010'] }, // export.egic.com.eg — Smart Home Socket
+  { file:'353096301.jpg', label:'جلبة صرف بسن', codes:['353096301','353096302'] }, // export.egic.com.eg — Smart Home Socket with Inner Thread
+  { file:'353095010.jpg', label:'طبة مواسير صرف', codes:['353095010','353095019','353095020','353095022','353095023','353095024','353095025','353095026','353095028'] }, // export.egic.com.eg — Smart Home Pipe Plug
+  { file:'353095001.jpg', label:'طبة تسليك', codes:['353095001','353095002','353095003','353095004','353095005','353095006'] }, // export.egic.com.eg — Smart Home Cleaning Insert with Access Door
+  { file:'353095016.jpg', label:'طبة بيبة', codes:['353095016','353095017','353095018'] }, // export.egic.com.eg — Smart Home Floor Drain Plug
+  { file:'353099901.jpg', label:'سيفون', codes:['353099901','353099902','353099933'], similar:['353099931','353099932'] }, // export.egic.com.eg — Smart Home Siphon
+  { file:'373040001.jpg', label:'هواية', codes:['373040001','373040002','373040003'] }, // export.egic.com.eg — Smart Home Air Vent
+  { file:'373050021.jpg', label:'مسلوب لا مركزى', codes:['373050021','373050022','373050023','373050025','373050026','373050027','373050028','373050029','373050030'] }, // export.egic.com.eg — Smart Home Eccentric Reducer
+  { file:'373050017.jpg', label:'مسلوب لا مركزى بجوان', codes:['373050017','373050031','373050032'] }, // export.egic.com.eg — Smart Home Eccentric Reducer with gasket
+  { file:'373099905.jpg', label:'بوش / مسلوب مركزى', codes:['373099905'], similar:['373050018','373050019','373050033','373050034'] }, // export.egic.com.eg — Smart Home Reducing Bush
+  { file:'373099908.jpg', label:'وصلة تمدد', codes:['373099908','373099909','373099910'] }, // export.egic.com.eg — Smart Home Expansion Joint
+  { file:'373099913.jpg', label:'جلبة إصلاح', codes:['373099913','373099914','373099915','373099916'] }, // export.egic.com.eg — Smart Home Repairing Socket
+  { file:'373099917.jpg', label:'جلبة إصلاح بوصلة تمدد', codes:['373099917'] }, // export.egic.com.eg — Smart Home Repairing Socket with expansion Joint
+  { file:'373020002.jpg', label:'رقبة بيبة', codes:['373020002','373020003'], similar:['373020004'] }, // export.egic.com.eg — Smart Home Drain Upper Section
+  { file:'373030003.jpg', label:'غطاء بيبة', codes:['373030003'], similar:['373030004'] }, // export.egic.com.eg — Smart Home Floor Drain Cover
+  { file:'373010013.jpg', label:'بيبة ارتفاع 7 سم', codes:['373010013','373010022'] }, // export.egic.com.eg — Smart Home Drain 7 cm
+  { file:'373010029.jpg', label:'بيبة ارتفاع 8.8 سم', codes:['373010029'] }, // export.egic.com.eg — Smart Home Drain 8.8 cm
+  { file:'373010010.jpg', label:'مجمع صرف', codes:['373010010','373010023','373010039'] }, // export.egic.com.eg — Smart Home Drainage collector
+  { file:'373099906.jpg', label:'جرجورى مطر', codes:['373099906','373099907'] }, // export.egic.com.eg — Smart Home Rain drain with cover
+  { file:'353096101.jpg', label:'جاليتراب 3 مخرج', codes:['353096101','353096102'] }, // export.egic.com.eg — Smart Home Gully Trap with Lateral 3
+  { file:'353096103.jpg', label:'جاليتراب', codes:['353096103','353096104'] }, // export.egic.com.eg — Smart Home Gully trap with Lateral 1
+  { file:'353096211.jpg', label:'مجرى مائى 20 سم', codes:['353096211'], similar:['353096213','353096218'] }, // export.egic.com.eg — Smart Home Water Channel 200×200
+  { file:'353096219.jpg', label:'مجرى مائى', codes:[], similar:['353096219','353096220','353096221'] }, // export.egic.com.eg — Smart Home Water Channel 100×100
+  { file:'353099921.jpg', label:'غرفة تفتيش', codes:[], similar:['353099921'] }, // export.egic.com.eg — Smart Home Inspection Chamber
+  { file:'353099922.jpg', label:'غرفة رفع', codes:['353099922','353099924'] }, // export.egic.com.eg — Smart Home Drainage Lifting Station
+  { file:'353099940.jpg', label:'مانع ارتداد صرف', codes:['353099940','353099941'] }, // export.egic.com.eg — Smart Home Backwater Valves
+  { file:'376010019.jpg', label:'طلمبة مياه سمارت هوم', codes:['376010019'], similar:['376010020','376010021'] }, // egic.com.eg — Smart Home Pump 1 HorsePower (/product/smart-home-pump-1-horsepower/)
+  { file:'353099960.jpg', label:'حنفية الغسالة', codes:['353099960','353099927'] }, // export.egic.com.eg — washing machine valve
+  { file:'371040029.jpg', label:'محبس زاوية سمارت', codes:['371040029'] }, // export.egic.com.eg — Smart angle valve
+  { file:'371040031.jpg', label:'محبس زاوية', codes:[], similar:['371040031','371040035'] }, // export.egic.com.eg — Premium angle valve
+  { file:'371099130.jpg', label:'وصلة مرنة', codes:['371099130','371099131','371099132','371099133','371099137','371099138'], similar:['371099134','371099135','371099136'] }, // export.egic.com.eg — Flexible Hoses
+  { file:'371040037.jpg', label:'خلاط دفن 2 مخرج', codes:['371040037'], similar:['371040091','371040093','371040095'] }, // export.egic.com.eg — Concealed Shower Mixer Two Outlets
+  { file:'371040038.jpg', label:'خلاط دفن 1 مخرج', codes:['371040038'], similar:['371040090','371040092','371040094'] }, // export.egic.com.eg — Concealed Shower Mixer One Outlet
+  { file:'377060006.jpg', label:'غراء ضغوط رمادى', codes:['377060006','377060007','377060008'] }, // export.egic.com.eg — 917 PVC Cement (grey)
+  { file:'377080006.jpg', label:'غراء بارد شفاف', codes:['377080006','377080007','377080008'] }, // export.egic.com.eg — 900 PVC Cement (clear)
+  { file:'377090006.jpg', label:'غراء حار برتقالى', codes:['377090006','377090007','377090008'] }, // export.egic.com.eg — 914 Cement (orange)
+  { file:'351091001.jpg', label:'بردة لحام', codes:['351091001','351091002','351091003','351091004'] }, // egic.com.eg — Bride (/fr/product/bride/)
+  { file:'371060131.jpg', label:'مانع الارتداد بلاكور اسود', codes:['371060131','371060134','371060141'] }, // egic.com.eg — Clapet anti-retour-PPR se termine Female UV (/fr/product/clapet-anti-retour-ppr-se-termine-female-uv/)
+  { file:'351095001.jpg', label:'بردة لحام اسود', codes:['351095001','351095002','351095003','351095004'] }, // egic.com.eg — Bride UV (/fr/product/bride-uv/)
+  { file:'353010013.jpg', label:'كوع 45° بسن وصلة تمدد', codes:['353010013'] }, // egic.com.eg — Coude 45° avec joint de dilatation (/fr/product/coude-45-avec-joint-de-dilatation/)
+  { file:'353091020.jpg', label:'مشترك صليبة 45°', codes:['353091020','353091021'] }, // egic.com.eg — Selle de branchement 45° (/fr/product/selle-de-branchement-45/)
+  { file:'373099901.jpg', label:'بيبة زئردة', codes:['373099901'] }, // egic.com.eg — Petit drain (/fr/product/petit-drain/)
+  { file:'353099914.jpg', label:'غرفة التفتيش العملاقة 60 سم ف 60 سم', codes:['353099914'], similar:['353099915','353099916','353099918'] }, // egic.com.eg — Chambre d inspection Ø 600*600 mm (/fr/product/chambre-dinspection-o-600600-mm/)
+  { file:'353099903.jpg', label:'غرفة التفتيش 50 سم ف 50 سم', codes:['353099903','353099910'], similar:['353099908','353099909','353099911'] }, // egic.com.eg — Chambre d inspection 500*500 mm (/fr/product/chambre-dinspection-500500-mm/)
+  { file:'353096201.jpg', label:'المجري المائي 100 مم ف 100 مم', codes:['353096201','353096210'], similar:['353096203','353096205','353096212','353096401'] }, // egic.com.eg — Canal de drainage des eaux 100*100 mm (/fr/product/canal-de-drainage-des-eaux-100100-mm/)
+  { file:'353096204.jpg', label:'المجري المائي العملاقه x20 20 سم', codes:[], similar:['353096204'] }, // egic.com.eg — Canal d évacuation d eau 200*200 mm (/fr/product/canal-devacuation-deau-200200-mm/)
+  { file:'375100001.jpg', label:'خزان الدفن', codes:['375100001'], similar:['375100008','375100009'] }, // egic.com.eg — Réservoir dissimulé mécanique à double chasse (/fr/product/reservoir-dissimule-mecanique-a-double-chasse/)
+  { file:'377020020.jpg', label:'شحم نباتي', codes:['377020020','377020021','377020022'] }, // egic.com.eg — Lubrifiant pour tuyaux (/fr/product/lubrifiant-pour-tuyaux/)
+  { file:'385010005.jpg', label:'عزل بيتوكوت البيتوميني', codes:['385010005','385010006'] }, // egic.com.eg — BITU COAT est un isolant imperméabilisant (/fr/product/bitu-coat-est-un-isolant-impermeabilisant/)
+  { file:'385010008.jpg', label:'العزل الاسمنتي سمارت هوم', codes:['385010008'] }, // egic.com.eg — Revêtement de ciment impermeable Smart Home (/fr/product/revetement-de-ciment-impermeable-smart-home/)
+  { file:'353096501.jpg', label:'قفيز حديد مجلفن', codes:['353096501','353096502','353096503','353096504','353096505','353096506'] }, // egic.com.eg — PVC-Rohrschellen (/de/product/pvc-rohrschellen/)
+  { file:'351040026.jpg', label:'PP-RCT مسلوب لحام', codes:['351040026'] }, // egic.com.eg — PP-RCT Réducteur (/fr/product/pp-rct-reducteur-2/)
+  { file:'351090006.jpg', label:'PP-RCT بردة لحام', codes:['351090006'] }, // egic.com.eg — PP-RCT Flansch (/de/product/pp-rct-flansch-2/)
+  { file:'371060138.jpg', label:'مانع الارتداد بلاكور ذكر اسود', codes:['371060138'] }, // egic.com.eg — Clapet anti-retour PPR et filetage mâle UV (/fr/product/clapet-anti-retour-ppr-et-filetage-male-uv/)
+  { file:'353095012.jpg', label:'طبة قطع صرف', codes:['353095012','353095014'] }, // egic.com.eg — Bouchon de vidange (/fr/product/bouchon-de-vidange/)
+  { file:'373050001.jpg', label:'مسلوب', codes:['373050001','373050002','373050003','373050004','373050005','373050006','373050007','373050008','373050011','373050014','373050015','373050016'] }, // egic.com.eg — Bush réductrice (/fr/product/bush-reductrice/)
+  { file:'353099929.jpg', label:'سيفون', codes:['353099929'] }, // egic.com.eg — Siphon (/fr/product/siphon-6/)
+  { file:'373010031.jpg', label:'بيبة 110/125 ببرقع مانع للرائحة', codes:['373010031','373010032','373010033','373010034'] }, // egic.com.eg — Drain de plancher 110/125 avec piège à odeurs (/fr/product/drain-de-plancher-110-125-avec-piege-a-odeurs/)
+  { file:'373010015.jpg', label:'بيبة بمانع ارتداد مفتوحة المخارج 160 200', codes:['373010015'] }, // egic.com.eg — Siphon de sol avec piège à odeurs 160 200 – 250 (/fr/product/siphon-de-sol-avec-piege-a-odeurs-160-200-250/)
+  { file:'373010012.jpg', label:'بيبة 125 ببرقع مانع للرائحة', codes:['373010012'] }, // egic.com.eg — Siphon de sol avec piège à odeurs 125 (/fr/product/siphon-de-sol-avec-piege-a-odeurs-125/)
+  { file:'373010037.jpg', label:'بيبة 50/75mm مع برقع', codes:['373010037'], similar:['375020101','375020102'] }, // egic.com.eg — Drain de plancher 50/75mm avec piège à odeurs (/fr/product/drain-de-plancher-50-75mm-avec-piege-a-odeurs/)
+  { file:'373050013.jpg', label:'مسلوب لامركزي', codes:['373050013'] }, // egic.com.eg — Réducteur excentrique (/fr/product/reducteur-excentrique/)
 ];

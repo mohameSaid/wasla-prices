@@ -911,6 +911,16 @@ details.adv[open] summary{margin-bottom:10px}
         <button class="btn-cancel" onclick="copyText(deviceId)">📋 نسخ رقم الجهاز</button>
       </div>
     </div>
+    <div class="price-list-section" id="updSection" style="display:none">
+      <div class="price-list-title">⬆️ تحديث البرنامج</div>
+      <div class="price-list-status" id="updStatus"></div>
+      <div class="price-list-actions">
+        <button class="btn-cancel" id="updCheckBtn" onclick="checkAppUpdate(true)">🔄 تحقق من وجود تحديث</button>
+        <button class="btn-cancel" id="updInstallBtn" onclick="installAppUpdate()" style="display:none">⬇️ تحميل وتثبيت التحديث</button>
+        <button class="btn-cancel" id="updRestartBtn" onclick="restartForUpdate()" style="display:none">🔁 إعادة التشغيل الآن</button>
+        <button class="btn-cancel" id="updContactBtn" onclick="contactForActivation()" style="display:none">📱 تواصل معنا (واتساب)</button>
+      </div>
+    </div>
     <div class="price-list-section">
       <div class="price-list-title">💾 النسخ الاحتياطي</div>
       <div class="price-list-status">احفظ نسخة من بياناتك أو انقلها لجهاز أو برنامج آخر: الفواتير المفتوحة، ترقيم الفواتير، العملاء، الإعدادات، الأسعار المرفوعة وصور الأصناف المضافة.</div>
@@ -923,7 +933,7 @@ details.adv[open] summary{margin-bottom:10px}
     <details class="price-list-section adv">
       <summary class="price-list-title">🛠️ خيارات متقدمة</summary>
       <div class="settings-group"><label>عنوان التحديثات (GitHub Pages)</label>
-        <input type="text" id="feedBaseInput" placeholder="https://USERNAME.github.io/wasla-prices/" style="direction:ltr" onchange="saveFeedBase(this.value)"></div>
+        <input type="text" id="feedBaseInput" placeholder="https://USERNAME.github.io/wasla-prices/publish/" style="direction:ltr" onchange="saveFeedBase(this.value)"></div>
       <div class="price-list-actions"><button class="btn-cancel" onclick="checkPriceFeed(true)">🌐 تحقق من تحديث الأسعار الآن</button></div>
     </details>
   </div>
@@ -2018,6 +2028,7 @@ function openSettings() {
   document.getElementById('pwPanel').classList.remove('open');
   renderPriceListStatus();
   renderLicenseStatus();
+  renderUpdateStatus();
   document.getElementById('settingsModal').classList.add('open');
 }
 function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
@@ -2036,6 +2047,7 @@ function storeSettings() { localStorage.setItem('invoice_settings', JSON.stringi
 //  «وصلة» — SHOP SETUP, BRANDING & PASSWORD
 // ══════════════════════════════════════════
 const APP_NAME = 'وصلة';
+const APP_VERSION = '1.3.0'; // raised by desktop/scripts/publish-update.js for each published update — keep this exact form
 const AUTH_KEY = 'wasla_auth'; // { v, enabled, salt, hash, recSalt, recHash } — only hashes are stored
 
 // Shop details form — the same fields in the first-run setup ('w') and in Settings ('s')
@@ -4113,10 +4125,10 @@ async function printStatement() {
 // ══════════════════════════════════════════
 //  ONLINE (GitHub Pages): price updates · trial & activation · publisher tool
 // ══════════════════════════════════════════
-// The publisher's GitHub Pages folder holds prices.json and license.json. Set FEED_BASE_DEFAULT before building
-// the setup (e.g. 'https://USERNAME.github.io/wasla-prices/'); Settings → «خيارات متقدمة» can override it per PC.
-const FEED_BASE_DEFAULT = '';
-const CONTACT_WHATSAPP_DEFAULT = ''; // publisher's WhatsApp for activation (license.json "contactWhatsApp" wins)
+// The publisher's GitHub Pages folder holds prices.json, license.json and app/ (app updates).
+// Settings → «خيارات متقدمة» can override it per PC.
+const FEED_BASE_DEFAULT = 'https://mohamesaid.github.io/wasla-prices/publish/';
+const CONTACT_WHATSAPP_DEFAULT = '01091004023'; // publisher's WhatsApp for activation (license.json "contactWhatsApp" wins)
 const TRIAL_DAYS_DEFAULT = 120;      // 4 months (license.json "trialDays" wins)
 const ONLINE_CHECK_DAYS = 15;        // each PC must reach GitHub at least this often
 function feedBase() {
@@ -4285,6 +4297,85 @@ async function initLicensing() {
 }
 enterHooks.push(() => {
   if (feedBase() && localStorage.getItem('wasla_feed_checked') !== todayISO() && licenseState().status !== 'locked') checkPriceFeed(false);
+});
+
+// ── App updates (desktop app only): newer app files from the GitHub folder's app/, signed by the publisher.
+// Checking, downloading and verifying is done by desktop/main.js; the new version is used after a restart.
+const appUpdater = () => (window.waslaDesktop || {}).update || null;
+let upd = { state: 'idle', info: null, msg: '' }; // state: idle | checking | latest | available | setup | installing | ready
+const UPD_ERRORS = {
+  offline: '⚠️ تعذر الاتصال — تأكد من الإنترنت ثم حاول مرة أخرى',
+  missing: 'لا توجد تحديثات منشورة بعد',
+  untrusted: '⛔ ملف التحديث غير موثوق (التوقيع غير صحيح) — لم يتم تثبيت أي شيء',
+  invalid: '⚠️ ملف التحديث غير صالح',
+  corrupt: '⚠️ وصل أحد الملفات تالفاً — حاول مرة أخرى',
+  disk: '⚠️ تعذر حفظ التحديث على الجهاز',
+};
+const fmtMB = n => (n / 1048576).toFixed(n < 104858 ? 2 : 1) + ' ميجا';
+function renderUpdateStatus() {
+  const sec = document.getElementById('updSection');
+  if (!sec) return;
+  sec.style.display = appUpdater() ? '' : 'none';
+  if (!appUpdater()) return;
+  const i = upd.info || {}, show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
+  const desk = window.waslaDesktop;
+  let txt = `الإصدار الحالي: <b class="num">${esc(APP_VERSION)}</b>${desk.updated ? ' (محدَّث من الإنترنت)' : ''}`;
+  if (upd.state === 'checking') txt += '<br>⏳ جارٍ البحث عن تحديث…';
+  else if (upd.state === 'latest') txt += '<br>✅ لديك أحدث إصدار';
+  else if (upd.state === 'available') txt += `<br>🆕 إصدار جديد متاح: <b class="num">${esc(i.version)}</b>${i.date ? ` (${fmtDate(i.date)})` : ''} — حجم التحميل ${fmtMB(i.downloadBytes)}${i.notes ? `<br>الجديد: ${esc(i.notes)}` : ''}`;
+  else if (upd.state === 'setup') txt += `<br>🆕 الإصدار <b class="num">${esc(i.version)}</b> متاح، لكنه يحتاج نسخة تثبيت جديدة من البرنامج — تواصل معنا للحصول عليها`;
+  else if (upd.state === 'installing') txt += `<br>⏳ ${esc(upd.msg)}`;
+  else if (upd.state === 'ready') txt += `<br>✅ تم تحميل الإصدار <b class="num">${esc(i.version)}</b> — أعد تشغيل البرنامج لتطبيقه (بياناتك محفوظة كما هي)`;
+  if (upd.msg && upd.state !== 'installing') txt += `<br>${esc(upd.msg)}`;
+  document.getElementById('updStatus').innerHTML = txt;
+  show('updCheckBtn', !['checking', 'installing', 'ready'].includes(upd.state));
+  show('updInstallBtn', upd.state === 'available');
+  show('updRestartBtn', upd.state === 'ready');
+  show('updContactBtn', upd.state === 'setup' && !!contactNumber());
+}
+async function checkAppUpdate(manual) {
+  const u = appUpdater(), base = feedBase();
+  if (!u || ['checking', 'installing', 'ready'].includes(upd.state)) return;
+  if (!base) { if (manual) showToast('⚠️ عنوان التحديثات غير مضبوط'); return; }
+  upd = { state: 'checking', info: null, msg: '' }; renderUpdateStatus();
+  let r;
+  try { r = await u.check(base); } catch (e) { r = { ok: false, error: 'offline' }; }
+  if (!r || !r.ok) {
+    upd = { state: 'idle', info: null, msg: manual ? (UPD_ERRORS[r && r.error] || UPD_ERRORS.offline) : '' };
+    renderUpdateStatus();
+    if (manual) showToast(UPD_ERRORS[r && r.error] || UPD_ERRORS.offline);
+    return;
+  }
+  localStorage.setItem('wasla_upd_checked', todayISO());
+  upd = { state: !r.available ? 'latest' : r.needsNewSetup ? 'setup' : 'available', info: r, msg: '' };
+  renderUpdateStatus();
+  if (upd.state === 'latest') { if (manual) showToast('✅ لديك أحدث إصدار من البرنامج', 'success'); }
+  else if (!manual && upd.state === 'available') {
+    showBanner(`⬆️ إصدار جديد من البرنامج <b>${esc(r.version)}</b> متاح`, 'تحديث الآن', () => { openSettings(); installAppUpdate(); document.getElementById('updSection').scrollIntoView({ block: 'center' }); });
+  }
+}
+async function installAppUpdate() {
+  const u = appUpdater();
+  if (!u || upd.state !== 'available') return;
+  upd.state = 'installing'; upd.msg = 'جارٍ تحميل التحديث… 0%'; renderUpdateStatus();
+  let r;
+  try {
+    r = await u.install(p => { upd.msg = `جارٍ تحميل التحديث… ${p.total ? Math.floor(100 * p.done / p.total) : 100}%`; renderUpdateStatus(); });
+  } catch (e) { r = { ok: false, error: 'disk' }; }
+  if (!r || !r.ok) {
+    upd.state = 'available'; upd.msg = UPD_ERRORS[r && r.error] || UPD_ERRORS.disk; renderUpdateStatus();
+    showToast(upd.msg);
+    return;
+  }
+  upd.state = 'ready'; upd.msg = ''; renderUpdateStatus();
+  showToast('✅ تم تحميل التحديث — أعد تشغيل البرنامج لتطبيقه', 'success');
+}
+function restartForUpdate() {
+  persistCart();
+  appUpdater().restart();
+}
+enterHooks.push(() => {
+  if (appUpdater() && feedBase() && localStorage.getItem('wasla_upd_checked') !== todayISO()) checkAppUpdate(false);
 });
 
 // ── Publisher tool (Ctrl+Shift+L) — creates prices.json and license.json to upload to GitHub
